@@ -1,5 +1,5 @@
 load_date,party_id,address_line_1,address_line_2,city,postal_code,country_of_address,address_start_date
-2022-08-02,9823462810,45229 Drake Route,13306 Corey Point,Shanefort,77163,Canada,2019-02-26
+2022-08-02,null,45229 Drake Route,13306 Corey Point,Shanefort,77163,Canada,2019-02-26
 2022-08-02,9823462811,361 Robinson Green,3511 Rebecca Mission,North Tyler,34118,Canada,2018-01-28
 2022-08-02,9823462812,039 Daniel Mount,8219 Hernandez Lodge Suite 875,Boltonborough,71648,Mexico,2018-12-07
 2022-08-02,9823462813,05550 Nancy Rapids,9471 Zachary Canyon,East Davidport,02504,United States,2019-04-02
