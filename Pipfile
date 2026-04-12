@@ -5,10 +5,13 @@ name = "pypi"
 
 [packages]
 pyspark = "*"
+runtime = "*"
 pytest = "*"
+chispa = "*"
+nutter = "*"
+faker = "*"
 
 [dev-packages]
 
 [requires]
-python_version = "3.11.9"
-
+python_version = "3.11"

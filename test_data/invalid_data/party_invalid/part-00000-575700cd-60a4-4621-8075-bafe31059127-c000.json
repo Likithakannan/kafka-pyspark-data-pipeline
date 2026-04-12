@@ -1,0 +1,7 @@
+{"load_date":"2022-08-02","account_id":"6982391067","party_id":"9823462821","relation_type":"F-S","relation_start_date":"2018-07-19T18:56:57.000+05:30","error_reason":"Duplicate party_id","dup_count":2}
+{"load_date":"2022-08-02","account_id":"6982391091","party_id":"9823462821","relation_type":"F-S","relation_start_date":"2018-07-19T18:56:57.000+05:30","error_reason":"Duplicate party_id","dup_count":2}
+{"load_date":"2022-08-02","account_id":"6982391060","relation_type":"F-N","relation_start_date":"2019-07-29T06:21:32.000+05:30","error_reason":"Missing party_id","dup_count":0}
+{"load_date":"2022-08-02","party_id":"9823462811","relation_type":"F-N","relation_start_date":"2018-08-31T05:27:22.000+05:30","error_reason":"Party has no matching Account ID or having invalid record in account table","dup_count":1}
+{"load_date":"2022-08-02","account_id":"6982391060","relation_type":"F-N","relation_start_date":"2019-07-29T06:21:32.000+05:30","error_reason":"Party has no matching Account ID or having invalid record in account table","dup_count":0}
+{"load_date":"2022-08-02","account_id":"6982391091","party_id":"9823462821","relation_type":"F-S","relation_start_date":"2018-07-19T18:56:57.000+05:30","error_reason":"Party has no matching Account ID or having invalid record in account table","dup_count":2}
+{"load_date":"2022-08-02","account_id":"6982391063","party_id":"9823462813","relation_type":"F-N","relation_start_date":"2018-05-11T07:23:28.000+05:30","error_reason":"Party has no matching Account ID or having invalid record in account table","dup_count":1}
