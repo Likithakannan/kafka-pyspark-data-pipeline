@@ -50,10 +50,6 @@ def get_kafka_data(spark, conf):
         StructField("newValue", StringType(), True)
     ])
 
-    # spark = Utils.get_spark_session(spark)
-    # conf = ConfigLoader.get_config(conf)
-    # 3. Read from Kafka
-
     df = spark.readStream \
         .format("kafka") \
         .option("kafka.bootstrap.servers", conf["kafka.bootstrap.servers"]) \
@@ -63,26 +59,16 @@ def get_kafka_data(spark, conf):
         .load()
 
 
-    # 4. Convert value to string
+    # Convert value to string
 
     df = df.selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
-    # debug_query = df.writeStream \
-    #     .format("console") \
-    #     .outputMode("append") \
-    #     .start()
 
-    # 5. Parse JSON
+    # Parse JSON
 
     parsed_df = df.withColumn(
         "json_data",
         from_json(col("value"), schema)
     )
-
-    # account_id = df.withColumn(
-    #     "contractIdentifier",
-    #     from_json(col("contractIdentifier"), inner_schema).getField("newValue")
-    # )
-    # 6. Extract fields + transform
 
     final_df = parsed_df.select(
         col("json_data.eventHeader.*"),
@@ -93,9 +79,6 @@ def get_kafka_data(spark, conf):
         current_timestamp()
     )
 
-    # parsed_df.select("value", "json_data").writeStream \
-    #     .format("console") \
-    #     .start()
 
     final_df = final_df.withColumn(
         "account_id",
@@ -107,12 +90,7 @@ def get_kafka_data(spark, conf):
         date_format(col("processed_time"), "yyyy-MM-dd_HH-mm-ss")
     )
 
-    # final_df.select("account_id").writeStream \
-    #     .format("console") \
-    #     .option("truncate", "false") \
-    #     .start()
-
-    # 7. Handle bad records
+    # Handle bad records
 
     valid_df = final_df.filter(col("account_id").isNotNull())
     invalid_df = final_df.filter(col("account_id").isNull())
@@ -125,16 +103,6 @@ def get_kafka_data(spark, conf):
         .outputMode("append") \
         .start()
 
-    #.partitionBy("batch_time") \
-    # 8. Write valid data to JSON
-    # query = final_df.writeStream \
-    #     .format("json") \
-    #     .option("path", "output/test_output") \
-    #     .option("checkpointLocation", "output/test_checkpoint") \
-    #     .outputMode("append") \
-    #     .start()
-
-    # 9. Write invalid data separately
 
     bad_query = invalid_df.writeStream \
         .format("json") \
@@ -145,7 +113,7 @@ def get_kafka_data(spark, conf):
         .start()
 
 
-    # 10. Await termination
+    # Await termination
 
     query.awaitTermination()
     bad_query.awaitTermination()
